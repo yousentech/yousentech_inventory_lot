@@ -1,1 +1,1 @@
-cdf
+yousentech_inventory_lot 
