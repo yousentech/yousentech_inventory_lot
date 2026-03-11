@@ -9,7 +9,7 @@ class account_move_line(models.Model):
         for line in self:
             select = []
             if line.product_id.tracking in ('serial', 'lot'):
-                for l in self.sale_line_ids.move_ids.move_line_ids.filtered(lambda x: x.product_id.id == line.product_id.id):
+                for l in line.sale_line_ids.move_ids.move_line_ids.filtered(lambda x: x.product_id.id == line.product_id.id):
                     if l.lot_id:
                         select.append(l.lot_id.name)
                 if len(select) > 0:
